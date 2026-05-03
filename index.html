@@ -162,7 +162,9 @@ canvas.height = H;
 const ROAD_LEFT = 60;
 const ROAD_RIGHT = W - 60;
 const ROAD_W = ROAD_RIGHT - ROAD_LEFT;
-const LANES = [ROAD_LEFT + 47, ROAD_LEFT + 93, ROAD_LEFT + 140, ROAD_LEFT + 186, ROAD_LEFT + 233];
+const LANE_W = ROAD_W / 5;
+const LANES = [];
+for (let i = 0; i < 5; i++) LANES.push(Math.round(ROAD_LEFT + LANE_W * i + LANE_W / 2));
 
 let game = null;
 let bestScore = parseInt(localStorage.getItem('f1best') || '0');
@@ -264,7 +266,17 @@ function drawTrack() {
     ctx.fillStyle = oy < 16 ? '#fff' : '#e10600';
     ctx.fillRect(ROAD_RIGHT, y, 8, 16);
   }
-  // lane dashes
+  // edge lane dividers (solid white lines at road boundaries)
+  ctx.strokeStyle = 'rgba(255,255,255,.4)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(ROAD_LEFT, 0); ctx.lineTo(ROAD_LEFT, H);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(ROAD_RIGHT, 0); ctx.lineTo(ROAD_RIGHT, H);
+  ctx.stroke();
+  // lane dashes (between adjacent lanes)
   ctx.setLineDash([20, 20]);
   ctx.strokeStyle = 'rgba(255,255,255,.25)';
   ctx.lineWidth = 2;
