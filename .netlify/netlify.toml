@@ -9,7 +9,6 @@ redirects = []
 [build]
 publish = "/Users/jing/mer/project/f1-game"
 publishOrigin = "default"
-base = "/Users/jing/mer/project/f1-game"
 
 [build.environment]
 
